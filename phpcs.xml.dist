@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<ruleset name="Actiview_ProductRelationRules">
+    <description>Magento coding standard for this module</description>
+    <file>src</file>
+    <file>Test</file>
+    <arg name="extensions" value="php,phtml,xml"/>
+
+    <rule ref="Magento2">
+        <!-- Methods are fully typed; docblocks would only repeat the signatures -->
+        <exclude name="Magento2.Annotation.MethodAnnotationStructure"/>
+        <exclude name="Magento2.Annotation.MethodArguments"/>
+        <exclude name="Magento2.Commenting.ClassPropertyPHPDocFormatting"/>
+        <!-- This module has no CSS, Less or GraphQL files. These sniffs only print PHP_CodeSniffer deprecation notices -->
+        <exclude name="Squiz.CSS.NamedColours"/>
+        <exclude name="Magento2.Less"/>
+        <exclude name="Magento2.GraphQL"/>
+    </rule>
+
+    <!-- Magento's own XML and translatable strings exceed 120 characters too -->
+    <rule ref="Generic.Files.LineLength">
+        <exclude-pattern>*.xml</exclude-pattern>
+    </rule>
+</ruleset>

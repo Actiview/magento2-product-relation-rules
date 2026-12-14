@@ -1,0 +1,163 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Block/Adminhtml/Rule/Edit/AbstractConditions.php
+
+		-
+			message: '#^Parameter \#1 \$condition of method Actiview\\ProductRelationRules\\Model\\Rule\\ConditionTreeValidator\:\:assertTree\(\) expects Magento\\Rule\\Model\\Condition\\AbstractCondition, Magento\\Rule\\Model\\Action\\Collection given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Block/Adminhtml/Rule/Edit/AbstractConditions.php
+
+		-
+			message: '#^Setter methods like Magento\\Backend\\Block\\Widget\\Form\\Renderer\\Fieldset\:\:setTemplate\(\) are deprecated in Block classes, use constructor arguments instead$#'
+			identifier: bitExpertMagento.setTemplateDisallowedForBlock
+			count: 1
+			path: src/Block/Adminhtml/Rule/Edit/AbstractConditions.php
+
+		-
+			message: '#^Parameter \#1 \$message of method Magento\\Framework\\Message\\ManagerInterface\:\:addErrorMessage\(\) expects string, Magento\\Framework\\Phrase given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Controller/Adminhtml/Rule/Delete.php
+
+		-
+			message: '#^Parameter \#1 \$message of method Magento\\Framework\\Message\\ManagerInterface\:\:addSuccessMessage\(\) expects string, Magento\\Framework\\Phrase given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Controller/Adminhtml/Rule/Delete.php
+
+		-
+			message: '#^Parameter \#2 \$alternativeText of method Magento\\Framework\\Message\\ManagerInterface\:\:addExceptionMessage\(\) expects string\|null, Magento\\Framework\\Phrase given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Controller/Adminhtml/Rule/Delete.php
+
+		-
+			message: '#^Call to an undefined method Magento\\Framework\\View\\Result\\Page\:\:setActiveMenu\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Controller/Adminhtml/Rule/Edit.php
+
+		-
+			message: '#^Parameter \#1 \$message of method Magento\\Framework\\Message\\ManagerInterface\:\:addErrorMessage\(\) expects string, Magento\\Framework\\Phrase given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Controller/Adminhtml/Rule/Edit.php
+
+		-
+			message: '#^Parameter \#1 \$prefix of method Magento\\Framework\\View\\Page\\Title\:\:prepend\(\) expects string, Magento\\Framework\\Phrase given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Controller/Adminhtml/Rule/Edit.php
+
+		-
+			message: '#^Call to an undefined method Magento\\Framework\\View\\Result\\Page\:\:setActiveMenu\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Controller/Adminhtml/Rule/Index.php
+
+		-
+			message: '#^Parameter \#1 \$prefix of method Magento\\Framework\\View\\Page\\Title\:\:prepend\(\) expects string, Magento\\Framework\\Phrase given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Controller/Adminhtml/Rule/Index.php
+
+		-
+			message: '#^Parameter \#2 \$alternativeText of method Magento\\Framework\\Message\\ManagerInterface\:\:addExceptionMessage\(\) expects string\|null, Magento\\Framework\\Phrase given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Controller/Adminhtml/Rule/MassAction.php
+
+		-
+			message: '#^Call to an undefined method Magento\\Framework\\App\\RequestInterface\:\:getPostValue\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Controller/Adminhtml/Rule/Save.php
+
+		-
+			message: '#^Parameter \#1 \$condition of method Actiview\\ProductRelationRules\\Model\\Rule\\ConditionTreeValidator\:\:assertTree\(\) expects Magento\\Rule\\Model\\Condition\\AbstractCondition, Magento\\Rule\\Model\\Action\\Collection given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Controller/Adminhtml/Rule/Save.php
+
+		-
+			message: '#^Parameter \#1 \$message of method Magento\\Framework\\Message\\ManagerInterface\:\:addSuccessMessage\(\) expects string, Magento\\Framework\\Phrase given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Controller/Adminhtml/Rule/Save.php
+
+		-
+			message: '#^Parameter \#2 \$alternativeText of method Magento\\Framework\\Message\\ManagerInterface\:\:addExceptionMessage\(\) expects string\|null, Magento\\Framework\\Phrase given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Controller/Adminhtml/Rule/Save.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: src/Model/CartSourceResolver.php
+
+		-
+			message: '#^Instanceof between Magento\\Quote\\Model\\Quote\\Item and Magento\\Quote\\Model\\Quote\\Item will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 2
+			path: src/Model/CartSourceResolver.php
+
+		-
+			message: '#^Return type \(Actiview\\ProductRelationRules\\Model\\Rule\\Condition\\Combine\) of method Actiview\\ProductRelationRules\\Model\\Rule\:\:getActionsInstance\(\) should be compatible with return type \(Magento\\Rule\\Model\\Action\\Collection\) of method Magento\\Rule\\Model\\AbstractModel\:\:getActionsInstance\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: src/Model/Rule.php
+
+		-
+			message: '#^Cannot cast array to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: src/Model/Rule/Condition/SameAsProduct.php
+
+		-
+			message: '#^Instanceof between string and Zend_Db_Expr will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 1
+			path: src/Model/Rule/Condition/SameAsProduct.php
+
+		-
+			message: '#^Method Actiview\\ProductRelationRules\\Model\\Rule\\Condition\\SameAsProduct\:\:getMappedSqlField\(\) should return string but returns Zend_Db_Expr\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Model/Rule/Condition/SameAsProduct.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-empty\-string and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/Model/Rule/Condition/SameAsProduct.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: src/Model/Rule/ConditionTreeValidator.php
+
+		-
+			message: '#^Parameter \#1 \$condition of method Actiview\\ProductRelationRules\\Model\\Rule\\ConditionTreeValidator\:\:assertTree\(\) expects Magento\\Rule\\Model\\Condition\\AbstractCondition, Magento\\Rule\\Model\\Action\\Collection given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Model/RuleProvider.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: src/Plugin/Catalog/RelatedBlockPlugin.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: src/Plugin/Catalog/UpsellBlockPlugin.php

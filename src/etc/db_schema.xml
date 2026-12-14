@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<schema
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd"
+>
+    <table name="actiview_product_relation_rule" resource="default" engine="innodb" comment="Product relation rules">
+        <column xsi:type="int" name="rule_id" unsigned="true" nullable="false" identity="true" comment="Rule ID"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false" comment="Name"/>
+        <column xsi:type="boolean" name="is_active" nullable="false" default="0" comment="Is active"/>
+        <column xsi:type="int" name="priority" unsigned="false" nullable="false" default="0" comment="Priority, lowest first"/>
+        <column xsi:type="varchar" name="link_type" length="16" nullable="false" comment="related, upsell or crosssell"/>
+        <column xsi:type="varchar" name="apply_mode" length="16" nullable="false" default="append" comment="append or replace"/>
+        <column xsi:type="varchar" name="candidate_source" length="32" nullable="false" default="conditions" comment="conditions or bought_together"/>
+        <column xsi:type="int" name="products_limit" unsigned="true" nullable="false" default="0" comment="Products limit, 0 is config default"/>
+        <column xsi:type="varchar" name="sort_order" length="32" nullable="false" default="random" comment="Sort order"/>
+        <column xsi:type="boolean" name="include_out_of_stock" nullable="false" default="0" comment="Include out of stock products"/>
+        <column xsi:type="boolean" name="stop_rules_processing" nullable="false" default="1" comment="Stop processing further rules"/>
+        <column xsi:type="text" name="store_ids" nullable="true" comment="Comma separated store IDs, 0 is all"/>
+        <column xsi:type="text" name="customer_group_ids" nullable="true" comment="Comma separated customer group IDs"/>
+        <column xsi:type="mediumtext" name="conditions_serialized" nullable="true" comment="Source product conditions"/>
+        <column xsi:type="mediumtext" name="actions_serialized" nullable="true" comment="Displayed product conditions"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created at"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+        </constraint>
+        <index referenceId="ACTIVIEW_PRODUCT_RELATION_RULE_IS_ACTIVE_LINK_TYPE_PRIORITY" indexType="btree">
+            <column name="is_active"/>
+            <column name="link_type"/>
+            <column name="priority"/>
+        </index>
+    </table>
+    <table name="actiview_product_relation_bought_together" resource="default" engine="innodb" comment="Products bought together index">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="int" name="source_product_id" unsigned="true" nullable="false" comment="Source product ID"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Bought together product ID"/>
+        <column xsi:type="int" name="order_count" unsigned="true" nullable="false" default="0" comment="Number of orders with both products"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="source_product_id"/>
+            <column name="product_id"/>
+        </constraint>
+    </table>
+</schema>

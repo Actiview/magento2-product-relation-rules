@@ -1,0 +1,264 @@
+<?xml version="1.0"?>
+<form
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd"
+>
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">actiview_product_relation_rule_form.actiview_product_relation_rule_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Rule</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="back" class="Actiview\ProductRelationRules\Block\Adminhtml\Rule\Edit\BackButton"/>
+            <button name="delete" class="Actiview\ProductRelationRules\Block\Adminhtml\Rule\Edit\DeleteButton"/>
+            <button name="save_and_continue" class="Actiview\ProductRelationRules\Block\Adminhtml\Rule\Edit\SaveAndContinueButton"/>
+            <button name="save" class="Actiview\ProductRelationRules\Block\Adminhtml\Rule\Edit\SaveButton"/>
+        </buttons>
+        <namespace>actiview_product_relation_rule_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>actiview_product_relation_rule_form.actiview_product_relation_rule_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="actiview_product_relation_rule_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="actiview_product_relation/rule/save"/>
+        </settings>
+        <aclResource>Actiview_ProductRelationRules::rules</aclResource>
+        <dataProvider class="Actiview\ProductRelationRules\Ui\DataProvider\RuleFormDataProvider" name="actiview_product_relation_rule_form_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>rule_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="rule" sortOrder="10">
+        <settings>
+            <label translate="true">Rule</label>
+            <collapsible>false</collapsible>
+        </settings>
+        <field name="rule_id" sortOrder="10" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <visible>false</visible>
+            </settings>
+        </field>
+        <field name="is_active" sortOrder="20" formElement="checkbox">
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">Active</label>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="name" sortOrder="30" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Name</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="store_ids" sortOrder="40" formElement="multiselect">
+            <settings>
+                <dataType>int</dataType>
+                <label translate="true">Store Views</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Actiview\ProductRelationRules\Model\Source\Stores"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="customer_group_ids" sortOrder="50" formElement="multiselect">
+            <settings>
+                <dataType>int</dataType>
+                <label translate="true">Customer Groups</label>
+                <notice translate="true">Leave empty to apply the rule to all customer groups.</notice>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Actiview\ProductRelationRules\Model\Source\CustomerGroups"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+    </fieldset>
+    <fieldset name="behaviour" sortOrder="20">
+        <settings>
+            <label translate="true">Behaviour</label>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+        </settings>
+        <field name="link_type" sortOrder="10" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Product List</label>
+                <notice translate="true">The native product list this rule changes.</notice>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Actiview\ProductRelationRules\Model\Source\LinkType"/>
+                        <caption translate="true">-- Please Select --</caption>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="candidate_source" sortOrder="20" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Candidate Source</label>
+                <notice translate="true">Frequently bought together uses the index built from orders, see Stores > Configuration > Catalog > Product Relation Rules.</notice>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Actiview\ProductRelationRules\Model\Source\CandidateSource"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="apply_mode" sortOrder="30" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Mode</label>
+                <notice translate="true">"Add to" fills the list up to Products Limit. "Replace" replaces the whole list, including products added by earlier rules, but only when the rule finds products.</notice>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Actiview\ProductRelationRules\Model\Source\ApplyMode"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="products_limit" sortOrder="40" formElement="input">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Products Limit</label>
+                <notice translate="true">Maximum number of products in the list, including manually selected products in add mode. 0 uses the configured default.</notice>
+                <validation>
+                    <rule name="validate-digits" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="sort_order" sortOrder="50" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Sort By</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Actiview\ProductRelationRules\Model\Source\SortOrder"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="include_out_of_stock" sortOrder="60" formElement="checkbox">
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">Include Out of Stock Products</label>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="priority" sortOrder="70" formElement="input">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Priority</label>
+                <notice translate="true">Rules with a lower number are processed first.</notice>
+                <validation>
+                    <rule name="validate-number" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="stop_rules_processing" sortOrder="80" formElement="checkbox">
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">Discard Subsequent Rules</label>
+                <notice translate="true">Only when this rule found products. A rule without results never stops the next rules.</notice>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+    </fieldset>
+    <htmlContent name="source_conditions" sortOrder="30">
+        <argument name="data" xsi:type="array">
+            <item name="wrapper" xsi:type="array">
+                <item name="label" xsi:type="string" translate="true">Where to Apply</item>
+                <item name="collapsible" xsi:type="boolean">true</item>
+                <item name="opened" xsi:type="boolean">true</item>
+            </item>
+        </argument>
+        <settings>
+            <wrapper>
+                <canShow>true</canShow>
+                <componentType>fieldset</componentType>
+            </wrapper>
+        </settings>
+        <block class="Actiview\ProductRelationRules\Block\Adminhtml\Rule\Edit\SourceConditions" name="actiview_product_relation_source_conditions"/>
+    </htmlContent>
+    <htmlContent name="display_conditions" sortOrder="40">
+        <argument name="data" xsi:type="array">
+            <item name="wrapper" xsi:type="array">
+                <item name="label" xsi:type="string" translate="true">Products to Show</item>
+                <item name="collapsible" xsi:type="boolean">true</item>
+                <item name="opened" xsi:type="boolean">true</item>
+            </item>
+        </argument>
+        <settings>
+            <wrapper>
+                <canShow>true</canShow>
+                <componentType>fieldset</componentType>
+            </wrapper>
+        </settings>
+        <block class="Actiview\ProductRelationRules\Block\Adminhtml\Rule\Edit\DisplayConditions" name="actiview_product_relation_display_conditions"/>
+    </htmlContent>
+</form>

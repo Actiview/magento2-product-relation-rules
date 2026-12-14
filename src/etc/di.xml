@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd"
+>
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="actiview_product_relation_rebuild_bought_together" xsi:type="object">Actiview\ProductRelationRules\Console\Command\RebuildBoughtTogether</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Actiview\ProductRelationRules\Console\Command\RebuildBoughtTogether">
+        <arguments>
+            <argument name="indexer" xsi:type="object">Actiview\ProductRelationRules\Model\BoughtTogetherIndexer\Proxy</argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="actiview_product_relation_rule_listing_data_source" xsi:type="string">Actiview\ProductRelationRules\Model\ResourceModel\Rule\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Product conditions of this module create Product conditions of this module -->
+    <virtualType name="Actiview\ProductRelationRules\Model\Rule\Condition\CatalogWidgetProductFactory" type="Magento\CatalogWidget\Model\Rule\Condition\ProductFactory">
+        <arguments>
+            <argument name="instanceName" xsi:type="string">Actiview\ProductRelationRules\Model\Rule\Condition\Product</argument>
+        </arguments>
+    </virtualType>
+    <type name="Actiview\ProductRelationRules\Model\Rule\Condition\Combine">
+        <arguments>
+            <argument name="conditionFactory" xsi:type="object">Actiview\ProductRelationRules\Model\Rule\Condition\CatalogWidgetProductFactory</argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd"
+>
+    <!-- Hyva product sliders -->
+    <type name="Hyva\Theme\ViewModel\ProductList">
+        <plugin name="actiview_product_relation_products" type="Actiview\ProductRelationRules\Plugin\Hyva\ProductListPlugin" sortOrder="200"/>
+    </type>
+
+    <!-- Luma blocks -->
+    <type name="Magento\Catalog\Block\Product\ProductList\Related">
+        <plugin name="actiview_product_relation_products" type="Actiview\ProductRelationRules\Plugin\Catalog\RelatedBlockPlugin" sortOrder="200"/>
+    </type>
+    <type name="Magento\Catalog\Block\Product\ProductList\Upsell">
+        <plugin name="actiview_product_relation_products" type="Actiview\ProductRelationRules\Plugin\Catalog\UpsellBlockPlugin" sortOrder="200"/>
+    </type>
+    <type name="Magento\Checkout\Block\Cart\Crosssell">
+        <plugin name="actiview_product_relation_products" type="Actiview\ProductRelationRules\Plugin\Checkout\CrosssellBlockPlugin" sortOrder="200"/>
+    </type>
+
+    <type name="Actiview\ProductRelationRules\Model\RelatedProductsResolver">
+        <arguments>
+            <argument name="productRepository" xsi:type="object">Magento\Catalog\Api\ProductRepositoryInterface\Proxy</argument>
+        </arguments>
+    </type>
+</config>

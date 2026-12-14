@@ -1,0 +1,29 @@
+name: Check Extension
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  compute_matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.supported-version.outputs.matrix }}
+    steps:
+      # Magento 2.4.7 with PHP 8.3, 2.4.8 with PHP 8.4 and 2.4.9 with PHP 8.5. The ranges follow new patch releases.
+      # Values are split on "," without trimming, so no spaces after the commas.
+      - uses: graycoreio/github-actions-magento2/supported-version@v9.4.1
+        id: supported-version
+        with:
+          kind: custom
+          custom_versions: "magento/project-community-edition:>=2.4.7 <2.4.8,magento/project-community-edition:>=2.4.8 <2.4.9,magento/project-community-edition:>=2.4.9 <2.4.10"
+
+  check-extension:
+    needs: compute_matrix
+    uses: graycoreio/github-actions-magento2/.github/workflows/check-extension.yaml@v9.4.1
+    with:
+      matrix: ${{ needs.compute_matrix.outputs.matrix }}

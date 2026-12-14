@@ -1,0 +1,84 @@
+Back,Back
+Delete,Delete
+"Are you sure you want to delete this rule?","Are you sure you want to delete this rule?"
+"Show products matching these conditions. Leave empty for all products. With candidate source ""Frequently bought together"" these conditions filter the frequently bought together products.","Show products matching these conditions. Leave empty for all products. With candidate source ""Frequently bought together"" these conditions filter the frequently bought together products."
+"Save and Continue Edit","Save and Continue Edit"
+"Save Rule","Save Rule"
+"Apply the rule when the viewed product (cross-sells: the last product added to the cart) matches these conditions. Leave empty for all products.","Apply the rule when the viewed product (cross-sells: the last product added to the cart) matches these conditions. Leave empty for all products."
+"This rule no longer exists.","This rule no longer exists."
+"The rule has been deleted.","The rule has been deleted."
+"Something went wrong while deleting the rule.","Something went wrong while deleting the rule."
+"Product Relation Rules","Product Relation Rules"
+"New Rule","New Rule"
+"Something went wrong while updating the rules.","Something went wrong while updating the rules."
+"A total of %1 rule(s) have been deleted.","A total of %1 rule(s) have been deleted."
+"A total of %1 rule(s) have been disabled.","A total of %1 rule(s) have been disabled."
+"A total of %1 rule(s) have been enabled.","A total of %1 rule(s) have been enabled."
+"The rule has been saved.","The rule has been saved."
+"Something went wrong while saving the rule.","Something went wrong while saving the rule."
+"Product List","Product List"
+Mode,Mode
+"Candidate Source","Candidate Source"
+"Sort By","Sort By"
+"Please select a valid value for ""%1"".","Please select a valid value for ""%1""."
+"Same as Viewed Product","Same as Viewed Product"
+"is same as viewed product","is same as viewed product"
+"is not same as viewed product","is not same as viewed product"
+"Invalid condition type.","Invalid condition type."
+"Add to manually selected products","Add to manually selected products"
+"Replace manually selected products","Replace manually selected products"
+"Products matching conditions","Products matching conditions"
+"Frequently bought together","Frequently bought together"
+"NOT LOGGED IN","NOT LOGGED IN"
+"Related Products","Related Products"
+Up-sells,Up-sells
+"Cross-sells (shopping cart)","Cross-sells (shopping cart)"
+Random,Random
+"Most often bought together (only with frequently bought together)","Most often bought together (only with frequently bought together)"
+Name,Name
+"Price (low to high)","Price (low to high)"
+"Price (high to low)","Price (high to low)"
+Newest,Newest
+Active,Active
+Inactive,Inactive
+Edit,Edit
+"Delete %1","Delete %1"
+General,General
+Enabled,Enabled
+"Default Products Limit","Default Products Limit"
+"Used when a rule has Products Limit set to 0.","Used when a rule has Products Limit set to 0."
+"Frequently Bought Together","Frequently Bought Together"
+"Order Period (days)","Order Period (days)"
+"Only orders placed within this number of days are used. 0 uses all orders.","Only orders placed within this number of days are used. 0 uses all orders."
+"Order Statuses","Order Statuses"
+"Leave empty to use orders with any status.","Leave empty to use orders with any status."
+"Minimum Number of Orders","Minimum Number of Orders"
+"A product pair must occur in at least this many orders.","A product pair must occur in at least this many orders."
+"Rebuild Schedule","Rebuild Schedule"
+"Cron expression. The index can also be rebuilt with <code>bin/magento actiview:product-relation-rules:rebuild-bought-together</code>.","Cron expression. The index can also be rebuilt with <code>bin/magento actiview:product-relation-rules:rebuild-bought-together</code>."
+Rule,Rule
+"Store Views","Store Views"
+"Customer Groups","Customer Groups"
+"Leave empty to apply the rule to all customer groups.","Leave empty to apply the rule to all customer groups."
+Behaviour,Behaviour
+"The native product list this rule changes.","The native product list this rule changes."
+"-- Please Select --","-- Please Select --"
+"Frequently bought together uses the index built from orders, see Stores > Configuration > Catalog > Product Relation Rules.","Frequently bought together uses the index built from orders, see Stores > Configuration > Catalog > Product Relation Rules."
+"""Add to"" fills the list up to Products Limit. ""Replace"" replaces the whole list, including products added by earlier rules, but only when the rule finds products.","""Add to"" fills the list up to Products Limit. ""Replace"" replaces the whole list, including products added by earlier rules, but only when the rule finds products."
+"Products Limit","Products Limit"
+"Maximum number of products in the list, including manually selected products in add mode. 0 uses the configured default.","Maximum number of products in the list, including manually selected products in add mode. 0 uses the configured default."
+"Include Out of Stock Products","Include Out of Stock Products"
+Priority,Priority
+"Rules with a lower number are processed first.","Rules with a lower number are processed first."
+"Discard Subsequent Rules","Discard Subsequent Rules"
+"Only when this rule found products. A rule without results never stops the next rules.","Only when this rule found products. A rule without results never stops the next rules."
+"Where to Apply","Where to Apply"
+"Products to Show","Products to Show"
+"Add New Rule","Add New Rule"
+Enable,Enable
+Disable,Disable
+"Are you sure you want to delete the selected rules?","Are you sure you want to delete the selected rules?"
+"Delete rules","Delete rules"
+ID,ID
+Type,Type
+Status,Status

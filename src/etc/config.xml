@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd"
+>
+    <default>
+        <actiview_product_relation>
+            <general>
+                <enabled>1</enabled>
+                <default_limit>8</default_limit>
+            </general>
+            <bought_together>
+                <order_period>60</order_period>
+                <order_statuses>complete</order_statuses>
+                <min_order_count>2</min_order_count>
+                <cron_schedule>30 3 * * *</cron_schedule>
+            </bought_together>
+        </actiview_product_relation>
+    </default>
+</config>

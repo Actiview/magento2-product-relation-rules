@@ -1,0 +1,30 @@
+<?php
+/**
+ * Condition tree fieldset, same markup as Magento_CatalogRule::promo/fieldset.phtml
+ *
+ * @var \Magento\Backend\Block\Widget\Form\Renderer\Fieldset $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ */
+
+$element = $block->getElement();
+$jsObjectName = $block->getFieldSetId() ?: $element->getHtmlId();
+?>
+<div class="rule-tree">
+    <fieldset id="<?= $escaper->escapeHtmlAttr($jsObjectName) ?>"
+              <?= /* @noEscape */ $element->serialize(['class']) ?>
+              class="fieldset">
+        <legend class="legend"><span><?= $escaper->escapeHtml($element->getLegend()) ?></span></legend>
+        <br>
+        <div class="rule-tree-wrapper">
+            <?= /* @noEscape */ $element->getChildrenHtml() ?>
+        </div>
+    </fieldset>
+</div>
+<?php
+$script = "require(['Magento_Rule/rules', 'prototype'], function (VarienRulesForm) {"
+    . 'window.' . $jsObjectName . ' = new VarienRulesForm('
+    . json_encode($jsObjectName) . ', ' . json_encode($block->getNewChildUrl()) . ');'
+    . '});';
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $script, false) ?>

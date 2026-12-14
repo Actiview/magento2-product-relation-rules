@@ -1,0 +1,99 @@
+{
+    "name": "actiview/magento2-product-relation-rules",
+    "description": "Rule based related products, up-sells and cross-sells for Magento 2 and Adobe Commerce, for Hyvä and Luma themes",
+    "version": "0.1.0",
+    "type": "magento2-module",
+    "license": "OSL-3.0",
+    "keywords": [
+        "magento",
+        "magento2",
+        "adobe-commerce",
+        "hyva",
+        "related products",
+        "upsell",
+        "crosssell",
+        "frequently bought together",
+        "product recommendations"
+    ],
+    "homepage": "https://github.com/Actiview/magento2-product-relation-rules",
+    "authors": [
+        {
+            "name": "Actiview",
+            "homepage": "https://www.actiview.nl"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/Actiview/magento2-product-relation-rules/issues",
+        "source": "https://github.com/Actiview/magento2-product-relation-rules",
+        "security": "https://github.com/Actiview/magento2-product-relation-rules/security/policy"
+    },
+    "require": {
+        "php": "~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "^103.0.7",
+        "magento/module-backend": "*",
+        "magento/module-catalog": "*",
+        "magento/module-catalog-inventory": "*",
+        "magento/module-catalog-widget": "*",
+        "magento/module-checkout": "*",
+        "magento/module-config": "*",
+        "magento/module-customer": "*",
+        "magento/module-eav": "*",
+        "magento/module-quote": "*",
+        "magento/module-review": "*",
+        "magento/module-rule": "*",
+        "magento/module-sales": "*",
+        "magento/module-store": "*",
+        "magento/module-ui": "*"
+    },
+    "require-dev": {
+        "bitexpert/phpstan-magento": "^0.41",
+        "magento/magento-coding-standard": "^42",
+        "phpunit/phpunit": "^10.5"
+    },
+    "suggest": {
+        "hyva-themes/magento2-theme-module": "Hyvä product sliders (related, up-sell, cross-sell) are supported out of the box"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://repo-magento-mirror.fooman.co.nz"
+        }
+    ],
+    "autoload": {
+        "files": [
+            "src/registration.php"
+        ],
+        "psr-4": {
+            "Actiview\\ProductRelationRules\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Actiview\\ProductRelationRules\\Test\\": "Test/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "magento/composer-dependency-version-audit-plugin": true
+        }
+    },
+    "scripts": {
+        "phpcs": "phpcs --standard=phpcs.xml.dist",
+        "phpcbf": "phpcbf --standard=phpcs.xml.dist",
+        "phpstan": "phpstan analyse -c phpstan.neon.dist --memory-limit=2G",
+        "test": "phpunit -c phpunit.xml.dist",
+        "check": [
+            "@phpcs",
+            "@phpstan",
+            "@test"
+        ]
+    },
+    "scripts-descriptions": {
+        "phpcs": "Check the Magento coding standard",
+        "phpcbf": "Fix coding standard issues that can be fixed automatically",
+        "phpstan": "Run static analysis",
+        "test": "Run the unit tests",
+        "check": "Run the coding standard, static analysis and unit tests"
+    }
+}

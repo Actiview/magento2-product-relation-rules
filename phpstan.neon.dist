@@ -1,0 +1,12 @@
+# Local static analysis. Needs bitexpert/phpstan-magento in the Magento project:
+# vendor/bin/phpstan analyse -c vendor/actiview/magento2-product-relation-rules/phpstan.neon.dist
+includes:
+    - phpstan-baseline.neon
+    - %rootDir%/../../bitexpert/phpstan-magento/extension.neon
+parameters:
+    level: 5
+    paths:
+        - src
+    bootstrapFiles:
+        - %rootDir%/../../bitexpert/phpstan-magento/autoload.php
+    reportUnmatchedIgnoredErrors: false

@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd"
+>
+    <system>
+        <section id="actiview_product_relation" translate="label" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Relation Rules</label>
+            <tab>catalog</tab>
+            <resource>Actiview_ProductRelationRules::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="default_limit" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Products Limit</label>
+                    <comment>Used when a rule has Products Limit set to 0.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+            <group id="bought_together" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Frequently Bought Together</label>
+                <field id="order_period" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Order Period (days)</label>
+                    <comment>Only orders placed within this number of days are used. 0 uses all orders.</comment>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="order_statuses" translate="label comment" type="multiselect" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Order Statuses</label>
+                    <comment>Leave empty to use orders with any status.</comment>
+                    <source_model>Magento\Sales\Model\Config\Source\Order\Status</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+                <field id="min_order_count" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Minimum Number of Orders</label>
+                    <comment>A product pair must occur in at least this many orders.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="cron_schedule" translate="label comment" type="text" sortOrder="40" showInDefault="1">
+                    <label>Rebuild Schedule</label>
+                    <comment><![CDATA[Cron expression. The index can also be rebuilt with <code>bin/magento actiview:product-relation-rules:rebuild-bought-together</code>.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

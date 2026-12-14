@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd"
+>
+    <menu>
+        <add id="Actiview_ProductRelationRules::rules"
+             title="Product Relation Rules"
+             translate="title"
+             module="Actiview_ProductRelationRules"
+             sortOrder="50"
+             parent="Magento_Catalog::inventory"
+             action="actiview_product_relation/rule/index"
+             resource="Actiview_ProductRelationRules::rules"/>
+    </menu>
+</config>

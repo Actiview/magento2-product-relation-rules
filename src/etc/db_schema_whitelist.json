@@ -1,0 +1,40 @@
+{
+    "actiview_product_relation_rule": {
+        "column": {
+            "rule_id": true,
+            "name": true,
+            "is_active": true,
+            "priority": true,
+            "link_type": true,
+            "apply_mode": true,
+            "candidate_source": true,
+            "products_limit": true,
+            "sort_order": true,
+            "include_out_of_stock": true,
+            "stop_rules_processing": true,
+            "store_ids": true,
+            "customer_group_ids": true,
+            "conditions_serialized": true,
+            "actions_serialized": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "ACTIVIEW_PRODUCT_RELATION_RULE_IS_ACTIVE_LINK_TYPE_PRIORITY": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "actiview_product_relation_bought_together": {
+        "column": {
+            "store_id": true,
+            "source_product_id": true,
+            "product_id": true,
+            "order_count": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

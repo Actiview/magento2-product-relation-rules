@@ -1,0 +1,84 @@
+Back,Terug
+Delete,Verwijderen
+Are you sure you want to delete this rule?,Weet je zeker dat je deze regel wilt verwijderen?
+"Show products matching these conditions. Leave empty for all products. With candidate source ""Frequently bought together"" these conditions filter the frequently bought together products.","Toon producten die aan deze voorwaarden voldoen. Laat leeg voor alle producten. Bij kandidaatbron ""Vaak samen gekocht"" filteren deze voorwaarden de vaak samen gekochte producten."
+Save and Continue Edit,Opslaan en doorgaan met bewerken
+Save Rule,Regel opslaan
+Apply the rule when the viewed product (cross-sells: the last product added to the cart) matches these conditions. Leave empty for all products.,Pas de regel toe als het bekeken product (cross-sells: het laatst aan de winkelwagen toegevoegde product) aan deze voorwaarden voldoet. Laat leeg voor alle producten.
+This rule no longer exists.,Deze regel bestaat niet meer.
+The rule has been deleted.,De regel is verwijderd.
+Something went wrong while deleting the rule.,Er ging iets mis bij het verwijderen van de regel.
+Product Relation Rules,Productrelatieregels
+New Rule,Nieuwe regel
+Something went wrong while updating the rules.,Er ging iets mis bij het bijwerken van de regels.
+A total of %1 rule(s) have been deleted.,Er zijn in totaal %1 regel(s) verwijderd.
+A total of %1 rule(s) have been disabled.,Er zijn in totaal %1 regel(s) uitgeschakeld.
+A total of %1 rule(s) have been enabled.,Er zijn in totaal %1 regel(s) ingeschakeld.
+The rule has been saved.,De regel is opgeslagen.
+Something went wrong while saving the rule.,Er ging iets mis bij het opslaan van de regel.
+Product List,Productlijst
+Mode,Modus
+Candidate Source,Kandidaatbron
+Sort By,Sorteren op
+"Please select a valid value for ""%1"".","Kies een geldige waarde voor ""%1""."
+Same as Viewed Product,Gelijk aan bekeken product
+is same as viewed product,is gelijk aan bekeken product
+is not same as viewed product,is niet gelijk aan bekeken product
+Invalid condition type.,Ongeldig type voorwaarde.
+Add to manually selected products,Toevoegen aan handmatig gekozen producten
+Replace manually selected products,Handmatig gekozen producten vervangen
+Products matching conditions,Producten die aan voorwaarden voldoen
+Frequently bought together,Vaak samen gekocht
+NOT LOGGED IN,NIET INGELOGD
+Related Products,Gerelateerde producten
+Up-sells,Up-sells
+Cross-sells (shopping cart),Cross-sells (winkelwagen)
+Random,Willekeurig
+Most often bought together (only with frequently bought together),Vaakst samen gekocht (alleen bij vaak samen gekocht)
+Name,Naam
+Price (low to high),Prijs (laag naar hoog)
+Price (high to low),Prijs (hoog naar laag)
+Newest,Nieuwste
+Active,Actief
+Inactive,Inactief
+Edit,Bewerken
+Delete %1,%1 verwijderen
+General,Algemeen
+Enabled,Ingeschakeld
+Default Products Limit,Standaard maximum aantal producten
+Used when a rule has Products Limit set to 0.,Gebruikt als een regel een maximum aantal producten van 0 heeft.
+Frequently Bought Together,Vaak samen gekocht
+Order Period (days),Orderperiode (dagen)
+Only orders placed within this number of days are used. 0 uses all orders.,Alleen orders binnen dit aantal dagen worden gebruikt. 0 gebruikt alle orders.
+Order Statuses,Orderstatussen
+Leave empty to use orders with any status.,Laat leeg om orders met elke status te gebruiken.
+Minimum Number of Orders,Minimum aantal orders
+A product pair must occur in at least this many orders.,Een productpaar moet in minstens zoveel orders voorkomen.
+Rebuild Schedule,Herbouwschema
+Cron expression. The index can also be rebuilt with <code>bin/magento actiview:product-relation-rules:rebuild-bought-together</code>.,Cron-expressie. De index kan ook opnieuw worden opgebouwd met <code>bin/magento actiview:product-relation-rules:rebuild-bought-together</code>.
+Rule,Regel
+Store Views,Winkelweergaven
+Customer Groups,Klantgroepen
+Leave empty to apply the rule to all customer groups.,Laat leeg om de regel op alle klantgroepen toe te passen.
+Behaviour,Gedrag
+The native product list this rule changes.,De standaard productlijst die deze regel aanpast.
+-- Please Select --,-- Maak een keuze --
+"Frequently bought together uses the index built from orders, see Stores > Configuration > Catalog > Product Relation Rules.","Vaak samen gekocht gebruikt de index die uit orders wordt opgebouwd, zie Winkels > Configuratie > Catalogus > Productrelatieregels."
+"""Add to"" fills the list up to Products Limit. ""Replace"" replaces the whole list, including products added by earlier rules, but only when the rule finds products.","""Toevoegen"" vult de lijst aan tot het maximum aantal producten. ""Vervangen"" vervangt de hele lijst, ook producten van eerdere regels, maar alleen als de regel producten vindt."
+Products Limit,Maximum aantal producten
+"Maximum number of products in the list, including manually selected products in add mode. 0 uses the configured default.","Maximum aantal producten in de lijst, inclusief handmatig gekozen producten bij toevoegen. 0 gebruikt de ingestelde standaard."
+Include Out of Stock Products,Niet-voorradige producten tonen
+Priority,Prioriteit
+Rules with a lower number are processed first.,Regels met een lager nummer worden eerst verwerkt.
+Discard Subsequent Rules,Volgende regels negeren
+Only when this rule found products. A rule without results never stops the next rules.,Alleen als deze regel producten vond. Een regel zonder resultaten stopt de volgende regels nooit.
+Where to Apply,Waar toepassen
+Products to Show,Te tonen producten
+Add New Rule,Nieuwe regel toevoegen
+Enable,Inschakelen
+Disable,Uitschakelen
+Are you sure you want to delete the selected rules?,Weet je zeker dat je de geselecteerde regels wilt verwijderen?
+Delete rules,Regels verwijderen
+ID,ID
+Type,Type
+Status,Status
